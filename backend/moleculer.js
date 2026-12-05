@@ -448,7 +448,7 @@ const broker = new ServiceBroker({
             port: null,
             // Static remote nodes address list (when UDP discovery is not available)
             urls: null,
-            // Use hostname as preffered connection address
+            // Use hostname as preferred connection address
             useHostname: true,
 
             // Gossip sending period in seconds

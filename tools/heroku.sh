@@ -77,9 +77,9 @@ sudo rm /etc/apt/sources.list.d/heroku.list
 
 cd myapp                           # Changing into the project directory
 git init                           # Initializing the project into a git repository
-git add -f example.json            # Adding a perticular content of the project into the repository this will include the content from .gitignore
+git add -f example.json            # Adding a particular content of the project into the repository this will include the content from .gitignore
 git add .                          # Adding all the contents of the project into the repository excluding .gitignore content
-git commit -m "My first commit"    # Commiting the content to the repository
+git commit -m "My first commit"    # Committing the content to the repository
 
 heroku create appname              # Creating a new application on Heroku here ( appname ) represent the name u give to your app 
 git remote -v                      # verifying that the remote is set to the heroku
