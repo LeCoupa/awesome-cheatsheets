@@ -27,7 +27,7 @@ PUPPETEER_SKIP_CHROMIUM_DOWNLOAD // Do not download bundled Chromium during inst
 PUPPETEER_DOWNLOAD_HOST          // Overwrite URL prefix that is used to download Chromium. Note: this includes protocol and might even include path prefix. Defaults to https://storage.googleapis.com.
 PUPPETEER_CHROMIUM_REVISION      // Specify a certain version of Chromium you'd like Puppeteer to use. See puppeteer.launch([options]) on how executable path is inferred. BEWARE: Puppeteer is only guaranteed to work with the bundled Chromium, use at your own risk.
 PUPPETEER_EXECUTABLE_PATH        // Specify an executable path to be used in puppeteer.launch. See puppeteer.launch([options]) on how the executable path is inferred. BEWARE: Puppeteer is only guaranteed to work with the bundled Chromium, use at your own risk.
-PUPPETEER_PRODUCT                // Specify which browser you'd like Puppeteer to use. Must be one of chrome or firefox. Setting product programmatically in puppeteer.launch([options]) supercedes this environment variable. The product is exposed in puppeteer.product
+PUPPETEER_PRODUCT                // Specify which browser you'd like Puppeteer to use. Must be one of chrome or firefox. Setting product programmatically in puppeteer.launch([options]) supersedes this environment variable. The product is exposed in puppeteer.product
 
 /* *******************************************************************************************
  * API
@@ -188,7 +188,7 @@ page.screenshot([options])                                      // Takes a scree
 page.select(selector, ...values)                                // Triggers a change and input event once all the provided options have been selected. If there's no <select> element matching selector, the method throws an error.
 page.setBypassCSP(enabled)                                      // Toggles bypassing page's Content-Security-Policy.
 page.setCacheEnabled([enabled])                                 // Toggles ignoring cache for each request based on the enabled state. By default, caching is enabled.
-page.setContent(html[, options])                                // Asssigns HTML markup to the page.
+page.setContent(html[, options])                                // Assigns HTML markup to the page.
 page.setCookie(...cookies)                                      // Sets a cookie.
 page.setDefaultNavigationTimeout(timeout)                       // Changes the default maximum navigation timeout (see docs for the concerned methods).
 page.setDefaultTimeout(timeout)                                 // Changes the default maximum navigation timeout (for all methods).

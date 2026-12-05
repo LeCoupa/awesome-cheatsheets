@@ -52,7 +52,7 @@
 # *****************************************************************************
 
 
-# add your media, database, venv, __pycache__ to the .gitignore (there is a compelete list that you can find here: https://github.com/jpadilla/django-project-template/blob/master/.gitignore)
+# add your media, database, venv, __pycache__ to the .gitignore (there is a complete list that you can find here: https://github.com/jpadilla/django-project-template/blob/master/.gitignore)
 # keep migration files in the git (you will need to migrate them in target server)
 # don't run "makemigrations" in the target server (you will need to just run "migrate")
 # $ pip freeze > requirements.txt
