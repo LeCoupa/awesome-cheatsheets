@@ -318,7 +318,7 @@ On Component Destroy
 
 
     //  Computed properties
-    //    These are effectively fuctions declared as properties. The function's result
+    //    These are effectively functions declared as properties. The function's result
     //    will recompute every time one of the provided 'dependent keys' changes.
 
     fullName: computed('firstName', 'lastName', function() {
