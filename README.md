@@ -87,6 +87,7 @@ Feel free to take a look. You might learn new things. They have been designed to
 
 #### Frameworks
 - [React.js](frontend/react.js)
+- [Next.js](frontend/nextjs.js)
 - [Vue.js](frontend/vue.js)
 - [Tailwind.css](frontend/tailwind.css)
 - [Ember.js](frontend/ember.js)
@@ -123,6 +124,7 @@ Feel free to take a look. You might learn new things. They have been designed to
 - [Drush](tools/drush.sh)
 - [Elasticsearch](tools/elasticsearch.js)
 - [Emmet](tools/emmet.md)
+- [Excel](tools/excel.md)
 - [FFmpeg](tools/ffmpeg.sh)
 - [Git](tools/git.sh)
 - [grep](tools/grep.sh)

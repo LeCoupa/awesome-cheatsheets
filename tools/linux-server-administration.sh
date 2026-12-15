@@ -110,6 +110,3 @@ journalctl -p err -b
 
 # SSL certificate expiry
 echo | openssl s_client -connect example.com:443 -servername example.com 2>/dev/null | openssl x509 -noout -dates
-
-# Additional Linux server management resources:
-# https://iserversupport.com/linux-server-management/
