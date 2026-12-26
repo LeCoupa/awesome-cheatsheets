@@ -10,7 +10,7 @@ CTRL+D  # deletes one character backward or logs out of current session, similar
 CTRL+E  # moves to end of line
 CTRL+F  # moves forward one character
 CTRL+G  # aborts the current editing command and ring the terminal bell
-CTRL+H  # deletes one character under cursor (same as DELETE)
+CTRL+H  # deletes one character backward (same as BACKSPACE)
 CTRL+J  # same as RETURN
 CTRL+K  # deletes (kill) forward to end of line
 CTRL+L  # clears screen and redisplay the line
@@ -83,7 +83,7 @@ clear               # clears content on window (hide displayed lines)
 
 ls                            # lists your files in current directory, ls <dir> to print files in a specific directory
 ls -l                         # lists your files in 'long format', which contains the exact size of the file, who owns the file and who has the right to look at it, and when it was last modified
-ls -a                         # lists all files in 'long format', including hidden files (name beginning with '.')
+ls -a                         # lists all files, including hidden files (name beginning with '.'); use ls -la for the 'long format'
 ln -s <filename> <link>       # creates symbolic link to file
 readlink <filename>           # shows where a symbolic links points to
 tree                          # show directories and subdirectories in easilly readable file tree
@@ -103,11 +103,11 @@ vim <filename>                # opens a file in VIM (VI iMproved) text editor, w
 mv <filename1> <dest>         # moves a file to destination, behavior will change based on 'dest' type (dir: file is placed into dir; file: file will replace dest (tip: useful for renaming))
 cp <filename1> <dest>         # copies a file
 rm <filename>                 # removes a file
-find . -name <name> <type>    # searches for a file or a directory in the current directory and all its sub-directories by its name
+find . -name <name> -type f   # searches for a file (use -type d for a directory) in the current directory and all its sub-directories by its name
 diff <filename1> <filename2>  # compares files, and shows where they differ
 wc <filename>                 # tells you how many lines, words and characters there are in a file. Use -lwc (lines, word, character) to ouput only 1 of those informations
 sort <filename>               # sorts the contents of a text file line by line in alphabetical order, use -n for numeric sort and -r for reversing order.
-sort -t -k <filename>         # sorts the contents on specific sort key field starting from 1, using the field separator t.
+sort -t <sep> -k <n> <filename> # sorts the contents by field n (the first one is 1) to the end of the line, using sep as the field separator.
 rev                           # reverse string characters (hello becomes olleh)
 chmod -options <filename>     # lets you change the read, write, and execute permissions on your files (more infos: SUID, GUID)
 gzip <filename>               # compresses files using gzip algorithm
@@ -120,8 +120,8 @@ genscript                     # converts plain text files into postscript for pr
 dvips <filename>              # prints .dvi files (i.e. files produced by LaTeX)
 grep <pattern> <filenames>    # looks for the string in the files
 grep -r <pattern> <dir>       # search recursively for pattern in directory
-head -n file_name | tail +n   # Print nth line from file.
-head -y lines.txt | tail +x   # want to display all the lines from x to y. This includes the xth and yth lines.
+head -n <n> <filename> | tail -n 1     # Print nth line from file.
+head -n <y> <filename> | tail -n +<x>  # want to display all the lines from x to y. This includes the xth and yth lines.
 
 sed 's/<pattern>/<replacement>/g' <filename> # replace pattern in file with replacement value to std output the character after s (/) is the delimeter 
 sed -i 's/<pattern>/<replacement>/g' <filename> # replace pattern in file with replacement value in place
@@ -134,7 +134,7 @@ echo "this" | sed 's/is/at/g' # replace pattern from input stream with replaceme
 
 mkdir <dirname>               # makes a new directory
 rmdir <dirname>               # remove an empty directory
-rmdir -rf <dirname>           # remove a non-empty directory
+rm -rf <dirname>              # remove a non-empty directory
 mv <dir1> <dir2>              # rename a directory from <dir1> to <dir2>
 cd                            # changes to home
 cd ..                         # changes to the parent directory
@@ -205,7 +205,7 @@ echo $?                      # displays the exit status of the last command
 read <varname>               # reads a string from the input and assigns it to a variable
 read -p "prompt" <varname>   # same as above but outputs a prompt to ask user for value
 column -t <filename>         # display info in pretty columns (often used with pipe)
-let <varname> = <equation>   # performs mathematical calculation using operators like +, -, *, /, %
+let "<varname> = <equation>" # performs mathematical calculation using operators like +, -, *, /, %
 export VARNAME=value         # defines an environment variable (will be available in subprocesses)
 export -f  <funcname>        # Exports function 'funcname'
 export var1="var1 value"     # Export and assign in the same statement
@@ -223,7 +223,7 @@ ${#array[i]}                 # to find out the length of any element in the arra
 ${#array[@]}                 # to find out how many values there are in the array
 
 declare -a                   # the variables are treated as arrays
-declare -f                   # uses function names only
+declare -f                   # displays function names with their definitions
 declare -F                   # displays function names without definitions
 declare -i                   # the variables are treated as integers
 declare -r                   # makes the variables read-only
@@ -232,7 +232,7 @@ declare -l                   # uppercase values in the variable are converted to
 declare -A                   # makes it an associative array
 
 ${varname:-word}             # if varname exists and isn't null, return its value; otherwise return word
-${varname:word}              # if varname exists and isn't null, return its value; otherwise return word
+${varname-word}              # if varname exists, return its value (even if it is null); otherwise return word
 ${varname:=word}             # if varname exists and isn't null, return its value; otherwise set it word and then return its value
 ${varname:?message}          # if varname exists and isn't null, return its value; otherwise print varname, followed by message and abort the current command or script
 ${varname:+word}             # if varname exists and isn't null, return word; otherwise return null
@@ -255,7 +255,7 @@ ${#varname}                  # returns the length of the value of the variable a
 
 $(UNIX command)              # command substitution: runs the command and returns standard output
 
-typeset -l <x>                 # makes variable local - <x> must be an interger
+local <x>=<value>            # makes variable local to the function it is declared in
 
 ##############################################################################
 # FUNCTIONS
