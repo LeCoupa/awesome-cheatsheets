@@ -124,6 +124,27 @@
 |  \|= | bitwise or and store|
 |  , | separator, as in   f(x, y) or (x, y)|
 
+<br>
+
+## Comments
+
+- Comments are very helpful to explain a Python code.
+
+- They are used to make the code more readable.
+
+- They never get executed.
+
+- Comments start with # in Python.
+
+    ```python
+    
+    #This is a comment
+
+    print("Welcome!")
+    
+    ```
+<br>
+
 ### Basic Data Structures
 
 ### List
