@@ -149,6 +149,7 @@ Feel free to take a look. You might learn new things. They have been designed to
 - [Linux Server Administration](tools/linux-server-administration.sh)
 - [Ubuntu](tools/ubuntu.sh)
 - [Firebase CLI](tools/firebase_cli.md)
+- [LogBrew CLI](tools/logbrew_cli.sh)
 
 </details>
 
