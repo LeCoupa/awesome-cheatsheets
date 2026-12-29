@@ -520,35 +520,30 @@ value // ""
 
 ## Pointers
 
-Pointers are a direct reference to a memory address that some variable or value is being stored.
+A pointer of type `*T` holds the address of a value of type `T`, or `nil`.
 
 ```go
-// Pointers has *T type
-var value int
-var pointer *int
+value := 3
+pointer := &value // & takes the address of value
 
-// Point to a variable memory address with &
-value = 3
-pointer = &value
+// Dereference the pointer with * to read or update value.
+fmt.Println(*pointer) // 3
+*pointer = 20
+fmt.Println(value) // 20
+*pointer += 5
+fmt.Println(value) // 25
 
-pointer // 3
-pointer = 20
-pointer // 20
-pointer += 5
-pointer // 25
-
-// Pointers to structs can access the attributes
+// Go automatically dereferences a struct pointer for field access.
 type Struct struct {
     X int
 }
 
 s := Struct{3}
-pointer := &s
-
-s.X // 3
+p := &s
+fmt.Println(p.X) // 3, equivalent to (*p).X
 ```
 
-Obs: Unlike C, Go doesn't have pointer arithmetics.
+Go does not support pointer arithmetic. In `*pointer += 5`, the addition changes the integer stored at the address.
 
 [Return to Summary](#summary)
 
