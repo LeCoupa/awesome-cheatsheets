@@ -127,6 +127,7 @@ Feel free to take a look. You might learn new things. They have been designed to
 - [Excel](tools/excel.md)
 - [FFmpeg](tools/ffmpeg.sh)
 - [Git](tools/git.sh)
+- [Git Commit Messages](tools/git_commit_messages.md)
 - [grep](tools/grep.sh)
 - [jq](tools/jq.sh)
 - [Puppeteer](tools/puppeteer.js)
