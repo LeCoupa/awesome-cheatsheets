@@ -10,6 +10,12 @@
 npm install --save @angular/cli       // install command line interface (CLI) for Angular apps
 ng serve                              // serve the app
 ng build                              // build the release
+
+// Run inside an Angular workspace. Add --dry-run to preview the changes.
+ng generate component user-profile    // create a component
+ng generate service users             // create a service
+ng generate directive highlight       // create a directive
+ng generate pipe truncate             // create a pipe
 ```
 
 
