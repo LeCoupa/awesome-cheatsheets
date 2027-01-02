@@ -719,14 +719,24 @@ go func(channel chan string) {
 fmt.Println(<-msgs) // pong
 fmt.Println(<-msgs) // ping
 
-// Channels can be bufferized. Buffered channels will accept a limited number of values and when someone try to put belong their limit, it will throw and error
-numbers := make(chan int, 2)
+// A buffered channel can hold two values here without a receiver.
+buffered := make(chan int, 2)
+buffered <- 0
+buffered <- 1
 
-msgs<-0
-msgs<-1
-msgs<-2
+// A third send would block until a receive frees a slot.
+// Use select with a default case to try the send without blocking.
+select {
+case buffered <- 2:
+    fmt.Println("sent")
+default:
+    fmt.Println("buffer full")
+}
 
-// fatal error: all goroutines are asleep - deadlock!
+fmt.Println(<-buffered) // 0
+buffered <- 2
+fmt.Println(<-buffered) // 1
+fmt.Println(<-buffered) // 2
 
 // Channels can be passed as parameter where the routine can only send or receive
 numbers := make(chan int)
